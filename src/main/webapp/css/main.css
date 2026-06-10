@@ -1,0 +1,69 @@
+/* 1. Cấu hình chung */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. Hero Section (Phần nền chính) */
+.hero-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Lớp phủ ảnh nền */
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0; /* Thay cho top/left/right/bottom: 0 */
+    background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* 3. Hiệu ứng Menu */
+.nav-item {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #3b82f6;
+    transition: width 0.3s ease-in-out;
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+/* 4. Utilities & Animations */
+body.modal-open {
+    overflow: hidden; /* Chặn cuộn khi mở modal */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUTECHECK - Hệ Thống Điểm Danh</title>
+    
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Tailwind CSS (CDN)  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- NAV -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+               <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <img src="./images/logo.png" 
+                         alt="NUTECHECK Logo"
+                         class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-110">
+                        <span class="font-bold text-xl text-blue-900">NUTECHECK</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-item text-gray-600 hover:text-blue-600 font-medium transition">Trang chủ</a>
+                    <a href="#features" class="nav-item text-gray-600 hover:text-blue-600 font-medium transition">Tính năng</a>
+                    
+                    <!-- CẬP NHẬT: Trỏ thẳng về trang login thật -->
+                    <a href="jsp/login.jsp" class="bg-blue-600 text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-0.5 inline-block text-center">
+                        Đăng Nhập
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-16">
+        <!-- Hero -->
+        <section class="hero-bg text-white py-20 lg:py-32 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8 animate-fade-in-up">
+                        <div class="inline-flex items-center bg-blue-500/20 border border-blue-400/30 rounded-full px-4 py-1 text-sm font-semibold backdrop-blur-sm">
+                            <i class="fa-solid fa-check-circle text-green-400 mr-2"></i> 4.0 Education
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+                            Điểm danh thông minh <br>
+                            <span class="text-blue-400">Chính xác tuyệt đối</span>
+                        </h1>
+                        <p class="text-lg text-gray-300 max-w-lg">
+                            Hệ thống quản lý chuyên cần trực tuyến giúp kết nối Nhà trường - Giáo viên - Phụ huynh một cách hiệu quả nhất.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <!-- CẬP NHẬT: Tất cả nút đều trỏ về login.jsp -->
+                            <a href="jsp/login.jsp" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold text-lg transition shadow-lg shadow-blue-600/40 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-chalkboard-user"></i> Giáo viên
+                            </a>
+                            <a href="jsp/login.jsp" class="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 rounded-lg font-bold text-lg transition backdrop-blur-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-user-graduate"></i> Học sinh
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Preview -->
+                    <div class="hidden lg:block relative animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-2xl blur opacity-30"></div>
+                        <div class="relative bg-white/10 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-2xl">
+                            <div class="bg-white rounded-lg p-4 shadow-inner text-gray-800">
+                                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                                    <span class="font-bold text-gray-700">Lớp DH</span>
+                                    <span class="text-sm text-gray-500">Hôm nay</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-green-50 rounded border border-green-100 mb-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center"><i class="fa-regular fa-user"></i></div>
+                                        <div><p class="font-semibold text-sm">Nguyễn Văn A</p><p class="text-xs text-green-600">Đúng giờ</p></div>
+                                    </div>
+                                    <i class="fa-solid fa-check-circle text-green-500"></i>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-red-50 rounded border border-red-100">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center"><i class="fa-regular fa-user"></i></div>
+                                        <div><p class="font-semibold text-sm">Trần Thị B</p><p class="text-xs text-red-600">Vắng mặt</p></div>
+                                    </div>
+                                    <i class="fa-solid fa-xmark-circle text-red-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Tính năng nổi bật</h2>
+                    <div class="w-20 h-1 bg-blue-600 mx-auto rounded"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Cards -->
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-blue-50 border border-gray-100 transition group">
+                        <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-qrcode text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Quét QR Code</h3>
+                        <p class="text-gray-600 text-sm">Điểm danh nhanh chóng bằng mã QR, giảm thiểu gian lận.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-green-50 border border-gray-100 transition group">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 text-green-600 group-hover:bg-green-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-file-excel text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Xuất Excel</h3>
+                        <p class="text-gray-600 text-sm">Tổng hợp báo cáo và xuất file định dạng chuẩn.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-purple-50 border border-gray-100 transition group">
+                        <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-bell text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Thông báo</h3>
+                        <p class="text-gray-600 text-sm">Gửi cảnh báo tức thì đến phụ huynh khi vắng mặt.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-8 border-t border-gray-800 text-center">
+        <p>&copy; 2025 NuteCheck System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
