@@ -51,7 +51,7 @@
                 <div class="w-14 h-14 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-2xl mr-4"><i class="fa-solid fa-users"></i></div>
                 <div>
                     <p class="text-sm text-gray-500 font-bold uppercase">Tổng Sĩ Số</p>
-                    <p class="text-2xl font-black text-gray-800">${reportList.size()} <span class="text-sm font-medium text-gray-400">SV</span></p>
+                    <p class="text-2xl font-black text-gray-800">${totalRecords} <span class="text-sm font-medium text-gray-400">SV</span></p>
                 </div>
             </div>
 
@@ -75,7 +75,12 @@
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
             <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
                 <h3 class="font-bold text-gray-700 uppercase tracking-wider text-sm"><i class="fa-solid fa-list-ol mr-2"></i>Chi Tiết Điểm Danh</h3>
-                <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Quy chế: Vắng > 20% cấm thi</span>
+                <div class="flex items-center gap-3">
+                    <c:if test="${totalPages > 0}">
+                        <span class="text-xs font-bold text-gray-500">Trang ${currentPage}/${totalPages}</span>
+                    </c:if>
+                    <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Quy chế: Vắng > 20% cấm thi</span>
+                </div>
             </div>
             
             <div class="overflow-x-auto">
@@ -93,7 +98,7 @@
                     <tbody class="bg-white divide-y divide-gray-200">
                         <c:forEach var="r" items="${reportList}" varStatus="loop">
                             <tr class="hover:bg-gray-50 transition ${not r.isEligible ? 'bg-red-50/50' : ''}">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">${loop.index + 1}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">${startOrder + loop.index}</td>
                                 
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
@@ -158,6 +163,49 @@
                     </tbody>
                 </table>
             </div>
+            <c:if test="${totalPages > 1}">
+                <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-3">
+                    <p class="text-sm text-gray-500 font-medium">
+                        Hiển thị ${startOrder} - ${startOrder + reportList.size() - 1} trong ${totalRecords} sinh viên
+                    </p>
+                    <div class="inline-flex rounded-lg shadow-sm overflow-hidden border border-gray-300">
+                        <c:choose>
+                            <c:when test="${currentPage > 1}">
+                                <a href="${pageContext.request.contextPath}/AttendanceServlet?action=view_report&classId=${courseClassId}&page=${currentPage - 1}"
+                                   class="px-4 py-2 bg-white text-sm font-bold text-gray-600 hover:bg-gray-100 border-r border-gray-300">
+                                    <i class="fa-solid fa-chevron-left mr-1"></i> Trước
+                                </a>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="px-4 py-2 bg-gray-100 text-sm font-bold text-gray-400 border-r border-gray-300 cursor-not-allowed">
+                                    <i class="fa-solid fa-chevron-left mr-1"></i> Trước
+                                </span>
+                            </c:otherwise>
+                        </c:choose>
+
+                        <c:forEach begin="1" end="${totalPages}" var="i">
+                            <a href="${pageContext.request.contextPath}/AttendanceServlet?action=view_report&classId=${courseClassId}&page=${i}"
+                               class="px-3 py-2 text-sm font-bold border-r border-gray-300 ${i == currentPage ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-100'}">
+                                ${i}
+                            </a>
+                        </c:forEach>
+
+                        <c:choose>
+                            <c:when test="${currentPage < totalPages}">
+                                <a href="${pageContext.request.contextPath}/AttendanceServlet?action=view_report&classId=${courseClassId}&page=${currentPage + 1}"
+                                   class="px-4 py-2 bg-white text-sm font-bold text-gray-600 hover:bg-gray-100">
+                                    Sau <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </a>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="px-4 py-2 bg-gray-100 text-sm font-bold text-gray-400 cursor-not-allowed">
+                                    Sau <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </span>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+                </div>
+            </c:if>
         </div>
     </div>
                 <div id="exportModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 z-50 flex items-center justify-center backdrop-blur-sm transition-opacity">

@@ -118,10 +118,6 @@ public class DailyNotificationListener implements ServletContextListener {
                     .append(badgeColor).append(";\">")
                     .append(formatRate(row.getAbsentRate())).append("%</td>")
                     .append("<td style=\"padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;\">")
-                    .append(row.getPresentCount()).append(" có mặt / ")
-                    .append(row.getConductedSessions()).append(" buổi đã học")
-                    .append("</td>")
-                    .append("<td style=\"padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;\">")
                     .append("<span style=\"display:inline-block;padding:4px 8px;border-radius:999px;background:")
                     .append(badgeColor).append(";color:white;font-size:12px;font-weight:700;\">")
                     .append(badgeText)
@@ -149,7 +145,6 @@ public class DailyNotificationListener implements ServletContextListener {
                 + "<th style=\"padding:12px;text-align:left;\">Lớp học phần</th>"
                 + "<th style=\"padding:12px;text-align:center;\">Đã nghỉ / Tổng buổi</th>"
                 + "<th style=\"padding:12px;text-align:center;\">Tỷ lệ nghỉ</th>"
-                + "<th style=\"padding:12px;text-align:center;\">Tiến độ học</th>"
                 + "<th style=\"padding:12px;text-align:center;\">Cảnh báo</th>"
                 + "</tr></thead><tbody>"
                 + rowsHtml

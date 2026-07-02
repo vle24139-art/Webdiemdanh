@@ -405,7 +405,7 @@ public class AttendanceServlet extends HttpServlet {
         enforceClassAccess(db, currentUser, courseClassId);
         ClassAttendanceReport report = new AttendanceReportService(db).buildClassReport(courseClassId);
 
-        List<Map<String, Object>> reportList = new ArrayList<>();
+        List<Map<String, Object>> allReportRows = new ArrayList<>();
         for (AttendanceReportRow row : report.getRows()) {
             Map<String, Object> item = new HashMap<>();
             item.put("studentId", row.getStudentId());
@@ -415,14 +415,31 @@ public class AttendanceServlet extends HttpServlet {
             item.put("absentCount", row.getAbsentCount());
             item.put("absentRate", row.getAbsentRate());
             item.put("isEligible", row.isEligible());
-            reportList.add(item);
+            allReportRows.add(item);
         }
+
+        int pageSize = AppConstants.DEFAULT_PAGE_SIZE;
+        int totalRecords = allReportRows.size();
+        int totalPages = (int) Math.ceil((double) totalRecords / pageSize);
+        int currentPage = Math.max(1, ServletUtils.parseIntOrDefault(req.getParameter("page"), 1));
+        if (totalPages > 0) {
+            currentPage = Math.min(currentPage, totalPages);
+        }
+        int startIndex = (currentPage - 1) * pageSize;
+        int endIndex = Math.min(startIndex + pageSize, totalRecords);
+        List<Map<String, Object>> reportList = totalRecords == 0
+                ? List.of()
+                : allReportRows.subList(startIndex, endIndex);
 
         req.setAttribute("courseClassId", report.getCourseClassId());
         req.setAttribute("courseName", report.getCourseName());
         req.setAttribute("totalSessions", report.getTotalSessions());
         req.setAttribute("conductedSessions", report.getConductedSessions());
         req.setAttribute("reportList", reportList);
+        req.setAttribute("totalRecords", totalRecords);
+        req.setAttribute("currentPage", currentPage);
+        req.setAttribute("totalPages", totalPages);
+        req.setAttribute("startOrder", startIndex + 1);
         req.setAttribute("eligibleCount", report.getEligibleCount());
         req.setAttribute("bannedCount", report.getBannedCount());
         req.getRequestDispatcher("/jsp/ClassReport.jsp").forward(req, resp);
